@@ -106,7 +106,7 @@ import Testing
 @Suite struct GeneratedResponseCompatibilityTests {
     /// Regen types expandable Thread.creator as JSONValue (id string or user object).
     private func creatorJSON(_ response: TeamThreadListResponse) -> JSONValue? {
-        response.data.first.flatMap { $0.creator.flatMap { $0 } }
+        response.data?.first.flatMap { $0.creator.flatMap { $0 } }
     }
 
     @Test func team_thread_creator_accepts_an_unexpanded_user_id() throws {
@@ -173,7 +173,7 @@ import Testing
             )
         )
 
-        #expect(response.data.messages.first?.user == "usr_author")
+        #expect(response.data?.messages.first?.user == "usr_author")
     }
 
     @Test func channel_message_accepts_an_expanded_user() throws {
